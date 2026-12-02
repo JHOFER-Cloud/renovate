@@ -2,8 +2,9 @@ import { isNonEmptyStringAndNotWhitespace, isTruthy } from '@sindresorhus/is';
 import { quote } from 'shlex';
 import { logger } from '../../../logger/index.ts';
 import { findGithubToken } from '../../../util/check-token.ts';
+import { getEnv } from '../../../util/env.ts';
 import { exec } from '../../../util/exec/index.ts';
-import type { ExecOptions } from '../../../util/exec/types.ts';
+import type { ExecOptions, ExtraEnv } from '../../../util/exec/types.ts';
 import {
   ensureCacheDir,
   getSiblingFileName,
@@ -13,6 +14,7 @@ import {
 import { getGitEnvironmentVariables } from '../../../util/git/auth.ts';
 import { getRepoStatus } from '../../../util/git/index.ts';
 import * as hostRules from '../../../util/host-rules.ts';
+import { regEx } from '../../../util/regex.ts';
 import { parseUrl } from '../../../util/url.ts';
 import { updateVendorHashes } from '../nix-update/rehash.ts';
 import type {
@@ -65,14 +67,11 @@ export async function updateArtifacts({
     }),
   );
 
-  // Build --extra-access-tokens: main token plus any per-org cross-org trust tokens.
-  // Use a Map keyed by host string to deduplicate in case the same org appears
-  // in hostRules more than once.
+  // Per-org rules have matchHost like 'https://github.com/OrgName/' (set by cross-org trust groups)
   const accessTokenMap = new Map<string, string>();
   if (token) {
     accessTokenMap.set('github.com', token);
   }
-  // Per-org rules have matchHost like 'https://github.com/OrgName/' (set by cross-org trust groups)
   for (const rule of hostRules.getAll()) {
     if (rule.hostType !== 'github' || !rule.matchHost) {
       continue;
@@ -88,11 +87,29 @@ export async function updateArtifacts({
       }
     }
   }
-  if (accessTokenMap.size > 0) {
-    const tokenStr = [...accessTokenMap.entries()]
-      .map(([host, tok]) => `${host}=${tok}`)
-      .join(' ');
-    cmd += `--extra-access-tokens ${quote(tokenStr)} `;
+
+  // Not argv: /proc/<pid>/cmdline is world-readable. In nix config whitespace
+  // truncates a value and `#` opens a comment, so refuse rather than mangle.
+  const tokenEntries: string[] = [];
+  for (const [host, tok] of accessTokenMap) {
+    if (regEx(/[\s#]/).test(tok)) {
+      logger.warn(
+        { host },
+        'GitHub token is not expressible in NIX_CONFIG, not passing it to nix',
+      );
+    } else {
+      tokenEntries.push(`${host}=${tok}`);
+    }
+  }
+  const nixConfigEnv: ExtraEnv = {};
+  if (tokenEntries.length > 0) {
+    // Ours last: for a repeated host nix keeps the first value, so theirs wins.
+    nixConfigEnv.NIX_CONFIG = [
+      getEnv().NIX_CONFIG,
+      `extra-access-tokens = ${tokenEntries.join(' ')}`,
+    ]
+      .filter(isNonEmptyStringAndNotWhitespace)
+      .join('\n');
   }
 
   if (config.isLockFileMaintenance) {
@@ -107,10 +124,14 @@ export async function updateArtifacts({
   }
   const execOptions: ExecOptions = {
     cwdFile: packageFileName,
+    // extraEnv forwards it into the Docker sidecar but is only the lowest
+    // precedence layer; env forces it past an ambient NIX_CONFIG.
     extraEnv: {
       ...getGitEnvironmentVariables({}),
       NIX_CACHE_HOME: await ensureCacheDir('nix'),
+      ...nixConfigEnv,
     },
+    env: nixConfigEnv,
     toolConstraints: [
       {
         toolName: 'nix',
