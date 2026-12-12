@@ -81,6 +81,7 @@ function toGetReleasesConfig(
     constraints,
     constraintsVersioning,
     constraintsFiltering,
+    isGoPackagePath,
   } = config;
   return {
     customDatasources,
@@ -91,6 +92,7 @@ function toGetReleasesConfig(
     constraints,
     constraintsVersioning,
     constraintsFiltering,
+    isGoPackagePath,
   };
 }
 
@@ -534,6 +536,7 @@ function fetchCachedReleases(
     datasource,
     packageName,
     config.registryStrategy,
+    ...(config.isGoPackagePath ? ['go-package-path'] : []),
     safeStringify([
       registryUrls,
       config.defaultRegistryUrls,
