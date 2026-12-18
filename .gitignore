@@ -51,3 +51,6 @@ test/datasource/nuget/_fixtures/obj
 
 # Vale grammars downloaded by `vale sync`
 /.vale/styles/config/
+
+# nix
+.direnv
