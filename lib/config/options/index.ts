@@ -204,6 +204,37 @@ const options: Readonly<RenovateOptions>[] = [
     supportsTemplating: true,
   },
   {
+    name: 'urlReplacements',
+    description:
+      'Rules which rewrite the URL prefix for outbound HTTP requests that Renovate makes.',
+    type: 'array',
+    subType: 'object',
+    default: [],
+    globalOnly: true,
+    cli: false,
+    experimental: true,
+    advancedUse: true,
+    supportedDatasources: ['maven'],
+  },
+  {
+    name: 'matchUrlPrefix',
+    description: 'The URL prefix to match against the request URL.',
+    type: 'string',
+    parents: ['urlReplacements'],
+    globalOnly: true,
+    cli: false,
+    env: false,
+  },
+  {
+    name: 'replaceUrlPrefix',
+    description: 'The URL prefix which replaces the matched `matchUrlPrefix`.',
+    type: 'string',
+    parents: ['urlReplacements'],
+    globalOnly: true,
+    cli: false,
+    env: false,
+  },
+  {
     name: 'nixTrustedPublicKeys',
     description:
       'Public keys Nix trusts to sign paths served by `nixSubstituters`.',
@@ -830,7 +861,7 @@ const options: Readonly<RenovateOptions>[] = [
     description:
       'Change this value to override the default Renovate sidecar image.',
     type: 'string',
-    default: 'ghcr.io/renovatebot/base-image:14.16.2',
+    default: 'ghcr.io/renovatebot/base-image:14.16.5',
     globalOnly: true,
     deprecationMsg:
       'The usage of `binarySource=docker` is deprecated, and will be removed in the future',
