@@ -1271,7 +1271,7 @@ async function validateGlobalConfig(
               ...validateUrlReplacement(subval, `${currentPath}[${subIndex}]`),
             );
           }
-          if (isObject(subval)) {
+          if (isObject(subval) && !isArray(subval)) {
             const subValidation = await validateConfig(
               'global',
               subval,
