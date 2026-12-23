@@ -397,9 +397,6 @@ importers:
       '@containerbase/istanbul-reports-html':
         specifier: 2.0.32
         version: 2.0.32
-      '@containerbase/semantic-release-pnpm':
-        specifier: 1.4.6
-        version: 1.4.6(semantic-release@25.0.9)
       '@hyrious/marshal':
         specifier: 0.3.5
         version: 0.3.5
@@ -415,6 +412,9 @@ importers:
       '@smithy/util-stream':
         specifier: 4.8.2
         version: 4.8.2
+      '@types/auth-header':
+        specifier: 1.0.6
+        version: 1.0.6
       '@types/aws4':
         specifier: 1.11.6
         version: 1.11.6
@@ -906,12 +906,6 @@ packages:
   '@containerbase/istanbul-reports-html@2.0.32':
     resolution: {integrity: sha512-ESBRUldxHl3pJOnIJnRzTXuZcGqO53vPJDwUKeWNZL5SCt5IZfpuLEGYtUUkVS/8rSZ8yZcUmI/9/2U5S1gkIw==}
     engines: {node: ^22.11.0 || >=24.0.0, pnpm: '>=10.0.0'}
-
-  '@containerbase/semantic-release-pnpm@1.4.6':
-    resolution: {integrity: sha512-9X1XegXlbbf2N5WTIAS9nw73fQUz1pKMGC9KVwHGnH/U7RjpdDXrwkgW4cfV/lRwVmkuaxbLVtnSawc1xVlMHA==}
-    engines: {node: ^22.11.0 || >=24.15.0}
-    peerDependencies:
-      semantic-release: ^24.0.0 || ^25.0.0
 
   '@emnapi/core@2.0.0-beta.3':
     resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
@@ -2361,6 +2355,9 @@ packages:
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
+
+  '@types/auth-header@1.0.6':
+    resolution: {integrity: sha512-TjQyS7b+msxND/uuvza7FWSiBBLtI5y9vB55rpTeMcO2M5DSs4ony9WNKDvZLJL2w5aJH2A4C+ht1c9MPHhJWQ==}
 
   '@types/aws4@1.11.6':
     resolution: {integrity: sha512-5CnVUkHNyLGpD9AnOcK66YyP0qvIh6nhJJoeK8zSl5YKikUcUbdB7SlHevUYVqicgeh6j5AJa1qa/h08dSZHoA==}
@@ -6546,15 +6543,6 @@ snapshots:
     dependencies:
       istanbul-reports: 3.2.0
 
-  '@containerbase/semantic-release-pnpm@1.4.6(semantic-release@25.0.9)':
-    dependencies:
-      '@semantic-release/error': 4.0.0
-      aggregate-error: 5.1.0
-      execa: 9.6.1
-      read-pkg: 10.1.0
-      semantic-release: 25.0.9(supports-color@7.2.0)(typescript@7.0.2)
-      semver: 7.8.6
-
   '@emnapi/core@2.0.0-beta.3':
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
@@ -7754,6 +7742,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@types/auth-header@1.0.6': {}
 
   '@types/aws4@1.11.6':
     dependencies:
