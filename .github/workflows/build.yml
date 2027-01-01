@@ -299,7 +299,7 @@ jobs:
         run: pnpm lint-documentation
 
       - name: Install Vale
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         with:
           # only install Vale; Node.js and pnpm come from the setup-node action
           install_args: vale
@@ -377,7 +377,7 @@ jobs:
           sparse-checkout: .github/
 
       - name: Check workflow files
-        uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
+        uses: jdx/arbitre@7a7f6425ae6be844ae1f26b08d837b41a190ba15 # v3.3.0
         with:
           args: --color --profile correctness
 
