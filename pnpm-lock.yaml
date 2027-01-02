@@ -13,8 +13,8 @@ catalogs:
 
 overrides:
   esbuild: 0.28.2
-  katex@>=0.11.0 <0.18.2: 0.19.1
-  re2js@>=2.2.0 <2.8.7: 2.13.0
+  katex@>=0.11.0 <0.18.2: 0.19.2
+  re2js@>=2.2.0 <2.8.7: 2.13.1
   vite: 8.4.6
 
 importers:
@@ -115,8 +115,8 @@ importers:
         specifier: 6.4.0
         version: 6.4.0(@opentelemetry/api@1.10.0)
       '@renovatebot/base-image':
-        specifier: 14.27.8
-        version: 14.27.8(zod@4.6.7)
+        specifier: 14.28.2
+        version: 14.28.2(zod@4.6.7)
       '@renovatebot/detect-tools':
         specifier: 5.0.0
         version: 5.0.0
@@ -894,8 +894,8 @@ packages:
     peerDependencies:
       commander: ~15.1.0
 
-  '@containerbase/base@15.1.73':
-    resolution: {integrity: sha512-K7Rgze6xP86bK4wkYOIgShhPiYuq8ahyaDKqZtNkeCeZIk0rDiAsX0Jifr9ULf6vDk/R+PPq8FbsTj7bR9rrSQ==}
+  '@containerbase/base@15.1.75':
+    resolution: {integrity: sha512-yhd3YlFDJhm3dNsac2zvaCskRcXsEDFLJiHfAcI6ILVVg2loSeGb0aAA5Hzpd4JO90QpwRRQ+UNJOzUhv2ncyA==}
     engines: {node: '>=24.10.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -2017,8 +2017,8 @@ packages:
       '@opentelemetry/api':
         optional: true
 
-  '@renovatebot/base-image@14.27.8':
-    resolution: {integrity: sha512-gxTMwoBXwzhuvRxf2J7tgSvo45TTugfahuTyZ6b7DMvn0Njdl4tPtqIs6hoH1UyaReqSTBIo0p5/luLnCmp71w==}
+  '@renovatebot/base-image@14.28.2':
+    resolution: {integrity: sha512-Ko2lOxK5FUd9vnvqGUcMI918ipUa7uo0ycEL8fYziyvXuB2yMb0UaWaEQY2ydcoi94CZw4t7kP20qzKs6zvPNg==}
     engines: {node: '>=24.10.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -4072,8 +4072,8 @@ packages:
   jws@4.0.1:
     resolution: {integrity: sha512-EKI/M/yqPncGUUh44xz0PxSidXFr/+r0pA70+gIYhjv+et7yxM+s29Y+VGDkovRofQem0fs7Uvf4+YmAdyRduA==}
 
-  katex@0.19.1:
-    resolution: {integrity: sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA==}
+  katex@0.19.2:
+    resolution: {integrity: sha512-4r4PIvWU9ocypqm5oshBhZlpaXLcZe0Xij7w8bdryFC0XPpa2iBt6RrojtnrcpeWMQeMKTjscLRzsMnj6LMl3g==}
     hasBin: true
 
   keyv@4.5.4:
@@ -6483,7 +6483,7 @@ snapshots:
     dependencies:
       commander: 15.1.0
 
-  '@containerbase/base@15.1.73(zod@4.6.7)':
+  '@containerbase/base@15.1.75(zod@4.6.7)':
     dependencies:
       semver: 7.8.6
     optionalDependencies:
@@ -7369,9 +7369,9 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
-  '@renovatebot/base-image@14.27.8(zod@4.6.7)':
+  '@renovatebot/base-image@14.28.2(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.73(zod@4.6.7)
+      '@containerbase/base': 15.1.75(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
@@ -7391,7 +7391,7 @@ snapshots:
 
   '@renovatebot/osv-offline-db@4.5.13(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.73(zod@4.6.7)
+      '@containerbase/base': 15.1.75(zod@4.6.7)
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
@@ -9349,7 +9349,7 @@ snapshots:
       jwa: 2.0.1
       safe-buffer: 5.2.1
 
-  katex@0.19.1:
+  katex@0.19.2:
     dependencies:
       commander: 15.1.0
 
@@ -9819,7 +9819,7 @@ snapshots:
     dependencies:
       '@types/katex': 0.16.8
       devlop: 1.1.0
-      katex: 0.19.1
+      katex: 0.19.2
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
